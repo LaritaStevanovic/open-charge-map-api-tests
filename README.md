@@ -109,21 +109,21 @@ The tests cover HTTP response validation, response time, JSON Schema validation,
 
 ## Project Structure
 
+## Project Structure
+
+```text
 open-charge-map-api-tests/
-│
 ├── cypress/
 │   ├── e2e/
 │   │   ├── poi.cy.js
 │   │   └── referenceData.cy.js
-│   │
 │   └── schemas/
 │       ├── poi.schema.json
 │       └── referenceData.schema.json
-│
-├── .env
 ├── .env.example
 ├── .gitignore
 ├── cypress.config.js
 ├── package.json
 ├── package-lock.json
 └── README.md
+```
