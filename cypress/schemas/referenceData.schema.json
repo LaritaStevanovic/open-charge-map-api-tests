@@ -1,0 +1,140 @@
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "ChargerTypes",
+    "ConnectionTypes",
+    "CurrentTypes",
+    "Countries",
+    "DataProviders",
+    "Operators",
+    "StatusTypes",
+    "SubmissionStatusTypes",
+    "UsageTypes",
+    "UserCommentTypes",
+    "CheckinStatusTypes",
+    "DataTypes",
+    "MetadataGroups",
+    "UserProfile",
+    "ChargePoint",
+    "UserComment"
+  ],
+  "properties": {
+    "ChargerTypes": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "ConnectionTypes": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "CurrentTypes": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "Countries": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "DataProviders": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "Operators": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "StatusTypes": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "SubmissionStatusTypes": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "UsageTypes": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "UserCommentTypes": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "CheckinStatusTypes": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "DataTypes": {
+      "$ref": "#/definitions/referenceArray"
+    },
+    "MetadataGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ID", "Title", "MetadataFields"],
+        "properties": {
+          "ID": { "type": "integer" },
+          "Title": { "type": "string" },
+          "MetadataFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ID", "Title", "DataTypeID"],
+              "properties": {
+                "ID": { "type": "integer" },
+                "Title": { "type": "string" },
+                "DataTypeID": { "type": "integer" },
+                "MetadataFieldOptions": {
+                  "type": ["array", "null"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "UserProfile": {
+      "type": ["object", "null"]
+    },
+    "ChargePoint": {
+      "type": "object",
+      "required": [
+        "ID",
+        "UUID",
+        "AddressInfo",
+        "Connections",
+        "NumberOfPoints"
+      ],
+      "properties": {
+        "ID": { "type": "integer" },
+        "UUID": { "type": "string" },
+        "AddressInfo": { "type": "object" },
+        "Connections": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "NumberOfPoints": { "type": "integer" }
+      }
+    },
+    "UserComment": {
+      "type": "object",
+      "required": [
+        "ID",
+        "Comment",
+        "CommentType",
+        "CheckinStatusType"
+      ],
+      "properties": {
+        "ID": { "type": "integer" },
+        "Comment": { "type": "string" },
+        "CommentType": { "type": "object" },
+        "CheckinStatusType": { "type": "object" }
+      }
+    }
+  },
+  "definitions": {
+    "referenceArray": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ID", "Title"],
+        "properties": {
+          "ID": { "type": "integer" },
+          "Title": { "type": "string" }
+        }
+      }
+    }
+  }
+}

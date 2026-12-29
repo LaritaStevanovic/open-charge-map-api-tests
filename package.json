@@ -1,0 +1,22 @@
+{
+  "name": "open-charge-map-api-tests",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "test": "cypress run",
+  "test:open": "cypress open"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "ajv": "^8.21.0",
+    "cypress": "^16.7.0"
+  },
+  "dependencies": {
+    "ajv-formats": "^3.0.1",
+    "dotenv": "^18.0.10"
+  }
+}

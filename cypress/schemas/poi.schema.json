@@ -1,0 +1,100 @@
+
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "ID",
+      "UUID",
+      "AddressInfo",
+      "Connections",
+      "NumberOfPoints"
+    ],
+    "properties": {
+      "ID": {
+        "type": "integer"
+      },
+      "UUID": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "AddressInfo": {
+        "type": "object",
+        "required": [
+          "Latitude",
+          "Longitude"
+        ],
+        "properties": {
+          "ID": {
+            "type": "integer"
+          },
+          "Title": {
+            "type": ["string", "null"]
+          },
+          "Latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "Longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "Distance": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "Country": {
+            "type": ["object", "null"],
+            "properties": {
+              "ISOCode": {
+                "type": "string"
+              },
+              "Title": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Connections": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "ID",
+            "ConnectionTypeID"
+          ],
+          "properties": {
+            "ID": {
+              "type": "integer"
+            },
+            "ConnectionTypeID": {
+              "type": "integer"
+            },
+            "PowerKW": {
+              "type": ["number", "null"],
+              "minimum": 0
+            },
+            "Quantity": {
+              "type": ["integer", "null"],
+              "minimum": 0
+            },
+            "ConnectionType": {
+              "type": ["object", "null"]
+            }
+          }
+        }
+      },
+      "NumberOfPoints": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "StatusTypeID": {
+        "type": ["integer", "null"]
+      }
+    }
+  }
+}
