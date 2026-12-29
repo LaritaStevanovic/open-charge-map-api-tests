@@ -22,8 +22,8 @@ Two API endpoints are covered:
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd <project-folder>
+git clone https://github.com/LaritaStevanovic/open-charge-map-api-tests.git
+cd open-charge-map-api-tests
 ```
 
 ### 2. Install dependencies
