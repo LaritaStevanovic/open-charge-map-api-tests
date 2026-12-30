@@ -9,6 +9,8 @@ Two API endpoints are covered:
 - **GET /poi/** – retrieves charging stations based on geographical coordinates and distance.
 - **GET /referencedata/** – retrieves reference data, including charger types, connection types, countries, operators, and other reference values.
 
+The repository also includes manual test documentation and test flow diagrams.
+
 ## Technologies
 
 - JavaScript
@@ -93,6 +95,13 @@ The test validates:
 - Serbia is present in the country reference data.
 - Metadata fields reference existing data types.
 
+## Manual Test Documentation
+
+The repository includes manual test cases and supporting test flow diagrams.
+
+- [Manual Test Cases](docs/manual-assignement.xlsx)
+- [Test Flow Diagram](docs/diagrams/test-flow.png)
+
 ## Test Results
 
 Both endpoint tests passed successfully during local execution.
@@ -109,8 +118,6 @@ The tests cover HTTP response validation, response time, JSON Schema validation,
 
 ## Project Structure
 
-## Project Structure
-
 ```text
 open-charge-map-api-tests/
 ├── cypress/
@@ -120,6 +127,10 @@ open-charge-map-api-tests/
 │   └── schemas/
 │       ├── poi.schema.json
 │       └── referenceData.schema.json
+├── docs/
+│   ├── diagrams/
+│   │   └── test-flow.png
+│   └── manual-assignement.xlsx
 ├── .env.example
 ├── .gitignore
 ├── cypress.config.js
