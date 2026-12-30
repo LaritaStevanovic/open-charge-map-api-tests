@@ -97,10 +97,20 @@ The test validates:
 
 ## Manual Test Documentation
 
-The repository includes manual test cases and supporting test flow diagrams.
+The repository includes an Excel workbook containing four documentation sections:
 
-- [Manual Test Cases](docs/manual-assignement.xlsx)
-- [Test Flow Diagram](docs/diagrams/test-flow.png)
+- **Test Cases** – Manual test cases covering the defined scenarios.
+- **Test Data** – Test data used during test execution.
+- **Bug Report** – Documented bug report, including reproduction steps, expected and actual results.
+- **Regression Checklist** – Checklist of scenarios to be verified during regression testing.
+
+[View Manual Test Documentation](docs/manual-assignement.xlsx)
+
+## Test Flow Diagram
+
+The test flow diagram is available below:
+
+![Test Flow Diagram](docs/diagrams/test-flow.png)
 
 ## Test Results
 
@@ -137,4 +147,3 @@ open-charge-map-api-tests/
 ├── package.json
 ├── package-lock.json
 └── README.md
-```
