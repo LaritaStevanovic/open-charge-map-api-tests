@@ -4,6 +4,7 @@ const addFormats = require('ajv-formats');
 
 const referenceDataSchema = require('../schemas/referenceData.schema.json');
 
+// Initialize JSON Schema validator
 const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
 
@@ -19,24 +20,26 @@ describe('Open Charge Map API - Reference Data', () => {
           key: env.apiKey
         }
       }).then((response) => {
+
+        // Log response details for debugging
         cy.log(`Status code: ${response.status}`);
         cy.log(`Response time: ${response.duration}ms`);
 
-        // Schema validation
+        // Validate response structure against JSON Schema
         const isValid = validateReferenceData(response.body);
         expect(
           isValid,
           JSON.stringify(validateReferenceData.errors, null, 2)
         ).to.be.true;
 
-        // Basic response checks
+        // Validate HTTP response and response time
         expect(response.status).to.eq(200);
         expect(response.duration).to.be.lessThan(1000);
         expect(response.body).to.be.an('object');
 
         const data = response.body;
 
-        // Check that reference data arrays are not empty
+        // Define reference data arrays to validate
         const referenceArrays = [
           'ChargerTypes',
           'ConnectionTypes',
@@ -53,31 +56,34 @@ describe('Open Charge Map API - Reference Data', () => {
         ];
 
         referenceArrays.forEach((field) => {
+
+          // Verify each reference data array is present and non-empty
           expect(data[field], `${field} should not be empty`)
             .to.be.an('array')
             .and.not.be.empty;
 
-          // Check that IDs are unique
+          // Verify IDs are unique within each reference data array
           const ids = data[field].map(item => item.ID);
           expect(
             new Set(ids).size,
             `${field} should have unique IDs`
           ).to.eq(ids.length);
 
+          // Validate required properties of each reference data entry
           data[field].forEach((item) => {
             expect(item.ID).to.be.a('number');
             expect(item.Title).to.be.a('string').and.not.be.empty;
           });
         });
 
-        // Country reference data
+        // Verify Serbia exists in the country reference data
         const serbia = data.Countries.find(
           country => country.ISOCode === 'RS'
         );
         expect(serbia).to.exist;
         expect(serbia.Title).to.eq('Serbia');
 
-        // Metadata data type references
+        // Verify metadata fields reference existing DataType IDs
         const dataTypeIds = data.DataTypes.map(item => item.ID);
 
         data.MetadataGroups.forEach((group) => {
